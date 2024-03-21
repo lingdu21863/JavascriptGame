@@ -21,7 +21,7 @@ class Enemy{
     constructor(){
         this.image = new Image();
         this.image.src = '../src/img/03/enemy2.png';
-        this.speed = Math.random() * 4 + 1;
+        this.speed = Math.random() * 3 + 1;
         this.spriteWidth = 266;
         this.spriteHeight = 188;
         this.width = this.spriteWidth / 2;
@@ -29,10 +29,10 @@ class Enemy{
         this.x = Math.random() * (canvas.width - this.height);
         this.y = Math.random() * (canvas.height - this.width);
         this.frame = 0;
-        this.flapSpeed = Math.floor(Math.random() * 23 + 1);
+        this.flapSpeed = Math.floor(Math.random() * 240 + 1);
         this.angle = 0;
-        this.angleSpeed = Math.random() * 0.2;
-        this.curve = Math.random() * 10 ;
+        this.angleSpeed = Math.random() * 2;
+        this.curve = Math.random()* 3;
     }
     update(){
             this.x -= this.speed;
