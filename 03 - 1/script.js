@@ -17,37 +17,42 @@ enemy1 = {
     height: 200,
 }*/
 
+/*
+const enemyImage = new Image();
+enemyImage.src =  '../src/img/03/enemy1.png';
+*/
+
 class Enemy{
     constructor(){
         this.image = new Image();
-        this.image.src = '../src/img/03/enemy2.png';
-        this.speed = Math.random() * 4 + 1;
-        this.spriteWidth = 266;
-        this.spriteHeight = 188;
-        this.width = this.spriteWidth / 2;
+        this.image.src = '../src/img/03/enemy1.png';
+        
+        this.speed = Math.random() * 4 -2;
+        this.spriteWidth = 293;
+        this.spriteHeight = 155;
+        this.width = this.spriteWidth / 2 ;
         this.height = this.spriteHeight / 2;
-        this.x = Math.random() * (canvas.width - this.height);
-        this.y = Math.random() * (canvas.height - this.width);
+        this.x = Math.random() * (canvas.width - this.width);
+        this.y = Math.random() * (canvas.height -  this.height);
         this.frame = 0;
-        this.flapSpeed = Math.floor(Math.random() * 23 + 1);
-        this.angle = 0;
-        this.angleSpeed = Math.random() * 0.2;
-        this.curve = Math.random() * 10 ;
+        // 翅膀速度
+        this.flapSpeed = Math.floor(Math.random() * 25 + 1);
     }
     update(){
-            this.x -= this.speed;
-            this.y += this.curve * Math.sin(this.angle);
-            this.angle += this.flapSpeed;
-            if (this.x + this.width < 0) {
+            this.x += Math.random()*5 - 2.5;
+            this.y += Math.random()*5 - 2.5;
+            if (this.x + this.width <0) {
                 this.x = canvas.width;
             }
 
-            if (gameFrame % this.flapSpeed == 0) {
+            if (gameFrame % this.flapSpeed === 0) {
                 this.frame > 4 ? this.frame = 0 : this.frame++;
             }
+            
+            
     }
     draw(){
-        //ctx.fillRect(this.x,this.y,this.width,this.height);
+        //ctx.strokeRect(this.x,this.y,this.width,this.height);
         ctx.drawImage(this.image,this.frame * this.spriteWidth,0,this.spriteWidth,this.spriteHeight,this.x,this.y,this.width,this.height);
     }
 };
