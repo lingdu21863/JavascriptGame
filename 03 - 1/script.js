@@ -36,7 +36,7 @@ class Enemy{
         this.y = Math.random() * (canvas.height -  this.height);
         this.frame = 0;
         // 翅膀速度
-        this.flapSpeed = Math.floor(Math.random() * 25 + 1);
+        this.flapSpeed = Math.floor(Math.random() * 30 + 1);
     }
     update(){
             this.x += Math.random()*5 - 2.5;
