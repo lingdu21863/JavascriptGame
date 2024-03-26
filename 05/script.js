@@ -26,7 +26,7 @@ class Raven {
         this.frame = 0;
         this.maxFrame = 4;
         this.timeSinceFlap = 0;
-        this.flapInterval = 100;
+        this.flapInterval = Math.random()*100+100;
     }
     update(detaltime) {
         this.x -= this.directionX;
