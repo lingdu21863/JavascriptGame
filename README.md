@@ -1,9 +1,9 @@
 # webgame
 my-dog-144hz
-是我自己实现的代码
+是我自己的代码
 
 shade-dog-60hz
-是github上别人实现的代码
+是github上别人的代码
 
 显示器不同的刷新率会影响动画效果
 

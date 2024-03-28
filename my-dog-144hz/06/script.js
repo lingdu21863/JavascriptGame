@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
             this.width = width;
             this.height = height;
             this.enemies = [];
-            this.enemyInterval = 1000;
+            this.enemyInterval = 200;
             this.enemyTimer = 0;
         }
         update(deltaTime) {
@@ -22,43 +22,47 @@ document.addEventListener('DOMContentLoaded', function () {
             } else {
                 this.enemyTimer += deltaTime;
             }
-            this.enmies.forEach(object => object.update());
+            this.enemies.forEach(object => object.update());
         }
 
         draw() {
-            this.enmies.forEach(object => object.draw());
+            this.enemies.forEach(object => object.draw(this.ctx));
         }
 
         #addNewEnemy() {
-            this.enmies.push(new Enemy(this));
+            this.enemies.push(new Worm(this));
         }
     }
 
     class Enemy {
         constructor(game) {
             this.game = game;
-            this.x = this.game.width;
-            this.y = Math.random() * this.game.height;
-            this.width = 100;
-            this.height = 100;
             this.markedForDelection = false;
         }
         update() {
             this.x--;
-            if(this.x < 0 - this.width) this.markedForDelection = true;
+            if (this.x < 0 - this.width) this.markedForDelection = true;
         }
         draw(ctx) {
             ctx.fillRect(this.x, this.y, this.width, this.height);
         }
     }
 
-    class Worm extends Enemy{
-        
+    class Worm extends Enemy {
+        constructor(game) {
+            super(game);
+            this.x = this.game.width;
+            this.y = Math.random() * this.game.height;
+            this.width = 200;
+            this.height = 100;
+            this.image = worm;
+        }
 
     }
 
     const game = new Game(ctx, canvas.width, canvas.height);
     let lastTime = 1;
+
     function animate(timeStamp) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         const deltaTime = timeStamp - lastTime;
