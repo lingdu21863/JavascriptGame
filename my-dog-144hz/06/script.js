@@ -5,12 +5,23 @@ document.addEventListener('DOMContentLoaded', function () {
     canvas.height = 800;
 
     class Game {
-        constructor() {
-            this.enmies = [];
-            this.#addNewEnemy();
-            console.log(this.enmies);
+        constructor(ctx, width, height) {
+            this.ctx = ctx;
+            this.width = width;
+            this.height = height;
+            this.enemies = [];
+            this.enemyInterval = 1000;
+            this.enemyTimer = 0;
         }
-        update() {
+        update(deltaTime) {
+            this.enemies = this.enemies.filter(object => !object.markedForDelection);
+            if (this.enemyTimer > this.enemyInterval) {
+                this.#addNewEnemy();
+                this.enemyTimer = 0;
+
+            } else {
+                this.enemyTimer += deltaTime;
+            }
             this.enmies.forEach(object => object.update());
         }
 
@@ -19,31 +30,41 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         #addNewEnemy() {
-            this.enmies.push(new Enemy());
+            this.enmies.push(new Enemy(this));
         }
     }
 
     class Enemy {
-        constructor() {
-            this.x = 100;
-            this.y = 100;
+        constructor(game) {
+            this.game = game;
+            this.x = this.game.width;
+            this.y = Math.random() * this.game.height;
             this.width = 100;
             this.height = 100;
+            this.markedForDelection = false;
         }
         update() {
             this.x--;
+            if(this.x < 0 - this.width) this.markedForDelection = true;
         }
-        draw() {
-            ctx.fillRect(this.x,this.y,this.width,this.height);
+        draw(ctx) {
+            ctx.fillRect(this.x, this.y, this.width, this.height);
         }
     }
 
-    const game = new Game();
+    class Worm extends Enemy{
+        
+
+    }
+
+    const game = new Game(ctx, canvas.width, canvas.height);
     let lastTime = 1;
     function animate(timeStamp) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         const deltaTime = timeStamp - lastTime;
         lastTime = timeStamp;
+        game.update(deltaTime);
+        game.draw();
         requestAnimationFrame(animate)
     }
     animate(0);
