@@ -40,6 +40,7 @@ class Raven {
         this.hasTrail = Math.random() > 0.5;
     }
     update(detaltime) {
+        // 反弹乌鸦
         if (this.y < 0 || this.y > canvas.height - this.height) {
             this.directionY = this.directionY * -1;
         }
