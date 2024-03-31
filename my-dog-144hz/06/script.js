@@ -55,18 +55,16 @@ document.addEventListener('DOMContentLoaded', function () {
             this.x -= this.vx * deltaTime;
             if (this.x < 0 - this.width) this.markedForDelection = true;
             if (this.frameTimer > this.frameInterval) {
-                if(this.frameX < this.maxFrame)this.frameX++;
-                else this.frameX =0;
+                if (this.frameX < this.maxFrame) this.frameX++;
+                else this.frameX = 0;
                 this.frameTimer = 0;
             } else {
                 this.frameTimer += deltaTime;
             }
         }
         draw(ctx) {
-            ctx.drawImage(this.image, this.frameX *this.spriteWidth, 0, this.spriteWidth, this.spriteHeight, this.x, this.y, this.width, this.height);
+            ctx.drawImage(this.image, this.frameX * this.spriteWidth, 0, this.spriteWidth, this.spriteHeight, this.x, this.y, this.width, this.height);
         }
-
-        consolo
     }
 
     class Worm extends Enemy {
@@ -126,6 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         update(deltaTime) {
             super.update(deltaTime);
+            if (this.y < 0 - this.height * 2) this.markedForDelection = true;
             this.y += this.vy * deltaTime;
             if (this.y > this.maxLenght) this.vy *= -1;
         }
