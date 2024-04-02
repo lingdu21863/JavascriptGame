@@ -1,30 +1,133 @@
-window.addEventListener('load',function(){
- const canvas = document.getElementById('canvas1');
- const ctx = canvas.getContex('2d');
- canvas.width = 800;
- canvas.height = 720;
+window.addEventListener('load', function () {
+    const canvas = document.getElementById('canvas1');
+    const ctx = canvas.getContext('2d');
+    canvas.width = 800;
+    canvas.height = 720;
 
- class InputHandler{
+    class InputHandler {
+        constructor() {
+            this.keys = [];
 
- }
+            window.addEventListener('keydown', e => {
+                if ((e.key === 'ArrowDown' ||
+                    e.key === 'ArrowUp' ||
+                    e.key === 'ArrowLeft' ||
+                    e.key === 'ArrowRight') &&
+                    this.keys.indexOf(e.key) === -1) {
+                    this.keys.push(e.key);
+                }
+            });
+            window.addEventListener('keyup', e => {
+                if (e.key === 'ArrowDown' ||
+                    e.key === 'ArrowUp' ||
+                    e.key === 'ArrowLeft' ||
+                    e.key === 'ArrowRight') {
+                    this.keys.splice(this.keys.indexOf(e.key), 1);
 
- class Background{
+                }
+            });
+        }
+    }
+    class Player {
+        constructor(gameWidth, gameHeight) {
+            this.gameWidth = gameWidth;
+            this.gameHeight = gameHeight;
+            this.width = 200;
+            this.height = 200;
+            this.x = 0;
+            this.y = this.gameHeight - this.height;
+            this.image = document.getElementById('playerImage');
+            this.frameX = 0;
+            this.frameY = 0;
+            this.speed = 0;
+            this.vy = 0;
+            this.weight = 1;
+        }
+        draw(context) {
+            context.fillStyle = 'white';
+            context.fillRect(this.x, this.y, this.width, this.height);
+            context.drawImage(this.image, this.frameX * this.width, this.frameY * this.height, this.width, this.height, this.x, this.y, this.width, this.height);
+        }
+        update(input) {
+            if (input.keys.indexOf('ArrowRight') > -1) {
+                this.speed = 5;
+            } else if (input.keys.indexOf('ArrowLeft') > -1) {
+                this.speed = -5;
+            } else if (input.keys.indexOf('ArrowUp') > -1 && this.onGruound()) {
+                this.vy -= 25;
+            }
+            else {
+                this.speed = 0;
+            }
+            // x轴移动,边界判定
+            this.x += this.speed;
+            if (this.x < 0) this.x = 0;
+            else if (this.x > this.gameWidth - this.width) this.x = this.gameWidth - this.width;
 
- }
+            // y轴移动，动画切换
+            this.y += this.vy;
+            if (!this.onGruound()) {
+                this.vy += this.weight;
+                this.frameY = 1;
+            } else {
+                this.vy = 0;
+                this.frameY = 0;
+            }
 
- class Enemy{
+            if (this.y > this.gameHeight - this.height) this.y = this.gameHeight - this.height;
+        }
 
- }
 
- function handleEnemies(){
+        onGruound() {
+            return this.y >= this.gameHeight - this.height;
+        }
+    }
 
- }
+    class Background {
+        constructor(gameWidth,gameHeight){
+            this.gameWidth = gameWidth;
+            this.gameHeight = gameHeight;
+            this.width = 2400;
+            this.height = 720;
+            this.speed =20;
+            this.x = 0;
+            this.y = 0;
+            this.image = document.getElementById('backgroundImage');
+        }
+        draw(context){
+            context.drawImage(this.image,this.x,this.y,this.width,this.height);
+            context.drawImage(this.image,this.x + this.width,this.y,this.width,this.height);
+        }
+        update(){
+            this.x -= this.speed;
+            if(this.x < 0 - this.width) this.x =0;
+        }
+    }
 
-function displayStatusText(){
+    class Enemy {
 
-}
+    }
 
-function animate(){
-    
-}
+    function handleEnemies() {
+
+    }
+
+    function displayStatusText() {
+
+    }
+
+    const input = new InputHandler();
+    const player = new Player(canvas.width, canvas.height);
+    const background = new Background(canvas.width, canvas.height);
+
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        background.draw(ctx);
+        background.update();
+        player.draw(ctx);
+        player.update(input);
+        requestAnimationFrame(animate);
+    }
+    animate();
 });
