@@ -28,7 +28,7 @@ export default class Player {
             if (this.frameX < this.maxFrame) this.frameX++;
             else this.frameX = 0;
             this.frameTimer = 0;
-        }else{
+        } else {
             this.frameTimer += deltaTime;
         }
 

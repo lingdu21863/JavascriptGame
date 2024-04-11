@@ -1,8 +1,8 @@
 import Player from "./player.js";
 import InputHandler from "./input.js";
-import  {drawStatusText} from "./utils.js";
+import { drawStatusText } from "./utils.js";
 
-window.addEventListener('load', function(){
+window.addEventListener('load', function () {
     const loading = document.getElementById('loading');
     loading.style.display = 'none';
     const canvas = document.getElementById('canvas1');
@@ -10,17 +10,17 @@ window.addEventListener('load', function(){
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const player = new Player(canvas.width,canvas.height);
-    const input = new InputHandler();   
-    
-    let LastTime =0;
-    function animate(timeStamp){
+    const player = new Player(canvas.width, canvas.height);
+    const input = new InputHandler();
+
+    let LastTime = 0;
+    function animate(timeStamp) {
         const deltaTime = timeStamp - LastTime;
         LastTime = timeStamp;
-        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         player.update(input.lastKey);
-        player.darw(ctx,deltaTime);
-        drawStatusText(ctx,input,player);
+        player.darw(ctx, deltaTime);
+        drawStatusText(ctx, input, player);
         requestAnimationFrame(animate);
     }
     animate(0);
