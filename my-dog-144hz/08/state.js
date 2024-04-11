@@ -128,14 +128,14 @@ export class JumpingLeft extends State {
     }
     enter() {
         this.player.frameY = 3;
-        if (this.player.onGround()) this.player.vy -= 20;
+        if (this.player.onGround()) this.player.vy -= 30;
         this.player.speed = -this.player.maxSpeed * 0.5;
         this.player.maxFrame = 6;
     }
     handleInput(input) {
         if (input === 'PRESS right') this.player.setState(states.JUMPING_RIGHT);
-        else if (this.player.onGround()) this.player.setState(states.STADING_LEFT); 
-        else if (this.player.xy > 0) this.player.setState(states.FALLING_LEFT);
+        else if (this.player.onGround()) this.player.setState(states.STADING_LEFT);
+        else if (this.player.vy > 0) this.player.setState(states.FALLING_LEFT);
     }
 }
 
@@ -146,20 +146,20 @@ export class JumpingRight extends State {
     }
     enter() {
         this.player.frameY = 2;
-        if (this.player.onGround()) this.player.vy -= 20;
+        if (this.player.onGround()) this.player.vy -= 30;
         this.player.speed = this.player.maxSpeed * 0.5;
         this.player.maxFrame = 6;
     }
     handleInput(input) {
         if (input === 'PRESS left') this.player.setState(states.JUMPING_LEFT);
         else if (this.player.onGround()) this.player.setState(states.STADING_RIGHT);
-        else if (this.player.xy > 0) this.player.setState(states.FALLING_RIGHT);
+        else if (this.player.vy > 0) this.player.setState(states.FALLING_RIGHT);
     }
 }
 
 export class FallingLeft extends State {
     constructor(player) {
-        super('JUMPING_LEFT');
+        super('FAILLING_LEFT');
         this.player = player;
     }
     enter() {
@@ -173,7 +173,7 @@ export class FallingLeft extends State {
 
 export class FallingRight extends State {
     constructor(player) {
-        super('JUMPING_RIGHT');
+        super('FAILLING_RIGHT');
         this.player = player;
     }
     enter() {

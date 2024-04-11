@@ -18,7 +18,7 @@ export default class Player {
         this.vy = 0;
         this.weight = 0.5;
         this.maxFrame = 6;
-        this.fps = 60;
+        this.fps = 30;
         this.frameTimer = 0;
         this.frameInterval = 1000 / this.fps;
     }
