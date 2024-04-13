@@ -33,26 +33,26 @@ window.addEventListener('load', function () {
             this.input = new InputHandler(this)
             this.ui = new UI(this)
             this.enemies = []
-            this.particles=[]
-            this.collisions=[]
-            this.floatingMessages=[]
-            this.maxParticles=50
+            this.particles = []
+            this.collisions = []
+            this.floatingMessages = []
+            this.maxParticles = 50
             this.enemyInterval = 1000 //新敌人加入画面的速度，可以调节敌人出现的速度
             this.enemyTimer = 0
             this.debug = false
             this.score = 0
             this.fontColor = 'black'
-            this.time=0
-            this.maxTime=60000
-            this.gameOver=false
-            this.lives=5
-            this.winningScore=40
+            this.time = 0
+            this.maxTime = 60000
+            this.gameOver = false
+            this.lives = 5
+            this.winningScore = 40
             this.player.currentState = this.player.states[0]
             this.player.currentState.enter()
         }
         update(deltaTime) {
-            this.time+=deltaTime
-            if(this.time>this.maxTime) this.gameOver=true
+            this.time += deltaTime
+            if (this.time > this.maxTime) this.gameOver = true
             this.background.update()
             this.player.update(this.input.keys, deltaTime)
             // 敌人的更新控制
@@ -64,31 +64,31 @@ window.addEventListener('load', function () {
             }
             this.enemies.forEach(enemy => {
                 enemy.update(deltaTime)
-                
+
             })
             // 处理消除敌人消息
-            this.floatingMessages.forEach(message=>{
+            this.floatingMessages.forEach(message => {
                 message.update()
             })
             // 处理粒子效果
-            this.particles.forEach((particle,index)=>{
+            this.particles.forEach((particle, index) => {
                 particle.update()
-                
+
             })
-           if(this.particles.length>this.maxParticles){
-            this.particles.length=this.maxParticles
-           }
+            if (this.particles.length > this.maxParticles) {
+                this.particles.length = this.maxParticles
+            }
 
             //    处理碰撞动画效果
-           this.collisions.forEach((collision,index)=>{
-            collision.update(deltaTime);
-           })
+            this.collisions.forEach((collision, index) => {
+                collision.update(deltaTime);
+            })
 
-           this.enemies=this.enemies.filter(enemy=>!enemy.markedForDeletion)
-           this.particles=this.particles.filter(particle=>!particle.markedForDeletion)
-           this.collisions=this.collisions.filter(collision=>!collision.markedForDeletion)
-           this.floatingMessages=this.floatingMessages.filter(message=>!message.markedForDeletion)
-           console.log(this.enemies,this.particles,this.collisions,this.floatingMessages)
+            this.enemies = this.enemies.filter(enemy => !enemy.markedForDeletion)
+            this.particles = this.particles.filter(particle => !particle.markedForDeletion)
+            this.collisions = this.collisions.filter(collision => !collision.markedForDeletion)
+            this.floatingMessages = this.floatingMessages.filter(message => !message.markedForDeletion)
+            console.log(this.enemies, this.particles, this.collisions, this.floatingMessages)
 
         }
         draw(context) {
@@ -97,13 +97,13 @@ window.addEventListener('load', function () {
             this.enemies.forEach(enemy => {
                 enemy.draw(context)
             })
-            this.particles.forEach(particle=>{
+            this.particles.forEach(particle => {
                 particle.draw(context)
             })
-            this.collisions.forEach(collision=>{
+            this.collisions.forEach(collision => {
                 collision.draw(context)
             })
-            this.floatingMessages.forEach(message=>{
+            this.floatingMessages.forEach(message => {
                 message.draw(context)
             })
             this.ui.draw(context)
@@ -112,7 +112,7 @@ window.addEventListener('load', function () {
             if (this.speed > 0 && Math.random() < 0.5) this.enemies.push(new GroundEnemy(this))
             else if (this.speed > 0) this.enemies.push(new ClimbingEnemy(this))
             this.enemies.push(new FlyingEnemy(this))
-            
+
         }
     }
     const game = new Game(canvas.width, canvas.height)
@@ -124,7 +124,7 @@ window.addEventListener('load', function () {
         ctx.clearRect(0, 0, canvas.width, canvas.height)
         game.update(deltaTime)
         game.draw(ctx)
-        if(!game.gameOver)requestAnimationFrame(animate)
+        if (!game.gameOver) requestAnimationFrame(animate)
     }
     animate(0)
 })
