@@ -23,7 +23,6 @@ export class Player {
         this.currentSate.enter();
     }
     update(input, deltaTime) {
-
         this.currentSate.handleInput(input);
         // 水平移动
         this.x += this.speed;
