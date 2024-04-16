@@ -43,8 +43,8 @@ export class Player {
         } else {
             this.frameTimer += deltaTime;
         }
-        //console.log(this.frameX);
-        // thisframeTimer 数值获取不到
+        
+        // thisframeTimer 数值获取不到 ，解决了忘记给animate 参数
         console.log(this.frameTimer);
         // if (this.frameX < this.maxFrame) this.frameX++;
         // else this.frameX = 0;
