@@ -6,7 +6,7 @@ export class Player {
         this.width = 100;
         this.height = 92;
         this.x = 0;
-        this.y = this.game.height - this.height;
+        this.y = this.game.height - this.height - this.game.groundMargin;
         this.vy = 0;
         this.weight = 1;
         this.image = document.getElementById('player');
@@ -43,11 +43,6 @@ export class Player {
         } else {
             this.frameTimer += deltaTime;
         }
-        
-        // thisframeTimer 数值获取不到 ，解决了忘记给animate 参数
-        console.log(this.frameTimer);
-        // if (this.frameX < this.maxFrame) this.frameX++;
-        // else this.frameX = 0;
 
 
     }
@@ -56,7 +51,7 @@ export class Player {
     }
 
     onGround() {
-        return this.y >= this.game.height - this.height;
+        return this.y >= this.game.height - this.height - this.game.groundMargin;
     }
 
     setState(state) {
