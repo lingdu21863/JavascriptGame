@@ -54,8 +54,9 @@ export class Player {
         return this.y >= this.game.height - this.height - this.game.groundMargin;
     }
 
-    setState(state) {
+    setState(state, speed) {
         this.currentSate = this.states[state];
+        this.game.speed = this.game.maxSpeed * speed;
         this.currentSate.enter();
     }
 }

@@ -14,7 +14,8 @@ window.addEventListener('load', function () {
             this.height = height;
             this.input = new InputHandler();
             this.groundMargin = 50;
-            this.speed = 3;
+            this.speed = 0;
+            this.maxSpeed = 3;
             this.background = new Background(this);
             this.player = new Player(this);
         }
