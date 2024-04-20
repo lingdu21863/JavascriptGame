@@ -57,18 +57,21 @@ window.addEventListener('load', function () {
             });
             this.particles.forEach((particle, index) => {
                 particle.update();
-                if (particle.markedForDeletion) this.particles.splice(index, 1);
+                
             });
             if (this.particles.length > this.maxParticles) {
                 this.particles.length = this.maxParticles;
             }
             this.collisions.forEach((collision, index) => {
                 collision.update(deltaTime);
-                if (collision.markedForDeletion) this.collisions.splice(index, 1);
+                
             });
             this.floatingMessages.forEach(message=>{
                 message.update();
             });
+            this.enemies = this.enemies.filter(enemy => !enemy.markedForDeletion);
+            this.particles = this.particles.filter(particle => !particle.markedForDeletion);
+            this.collisions = this.collisions.filter(collision => !collision.markedForDeletion);
             this.floatingMessages = this.floatingMessages.filter(message => !message.markedForDeletion);
         }
         draw(context) {
