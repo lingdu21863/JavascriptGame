@@ -16,7 +16,7 @@ window.addEventListener('load', function () {
             this.width = width;
             this.height = height;
             this.input = new InputHandler();
-            this.groundMargin = 50;
+            this.groundMargin = 40;
             this.speed = 0;
             this.maxSpeed = 3;
             this.background = new Background(this);
@@ -26,6 +26,7 @@ window.addEventListener('load', function () {
             this.enemies = [];
             this.particles = [];
             this.collisions = [];
+            this.floatingMessages = [];
             this.maxParticles = 200;
             this.enemyTimer = 0;
             this.enemyInterval = 600;
@@ -33,8 +34,9 @@ window.addEventListener('load', function () {
             this.score = 0;
             this.fontColor = 'black';
             this.time = 0;
-            this.maxTime = 20000;
+            this.maxTime = 10000;
             this.gameOver = false;
+            this.lives = 10;
             this.player.currentState = this.player.states[0];
             this.player.currentState.enter();
         }
@@ -64,7 +66,10 @@ window.addEventListener('load', function () {
                 collision.update(deltaTime);
                 if (collision.markedForDeletion) this.collisions.splice(index, 1);
             });
-
+            this.floatingMessages.forEach(message=>{
+                message.update();
+            });
+            this.floatingMessages = this.floatingMessages.filter(message => !message.markedForDeletion);
         }
         draw(context) {
             this.background.draw(context);
@@ -77,6 +82,9 @@ window.addEventListener('load', function () {
             });
             this.collisions.forEach(collision => {
                 collision.draw(context);
+            });
+            this.floatingMessages.forEach(message=>{
+                message.draw(context);
             });
             this.UI.draw(context);
         }
