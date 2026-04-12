@@ -8,15 +8,15 @@ import { UI } from "./UI.js";
 window.addEventListener('load', function () {
     const canvas = document.getElementById('canvas1');
     const ctx = canvas.getContext('2d');
-    canvas.width = 500;
-    canvas.height = 500;
+    canvas.width = 1920;
+    canvas.height = 1080;
 
     class Game {
         constructor(width, height) {
             this.width = width;
             this.height = height;
             this.input = new InputHandler();
-            this.groundMargin = 40;
+            this.groundMargin = 150;
             this.speed = 0;
             this.maxSpeed = 3;
             this.background = new Background(this);
@@ -36,13 +36,13 @@ window.addEventListener('load', function () {
             this.time = 0;
             this.maxTime = 10000;
             this.gameOver = false;
-            this.lives = 10;
+            this.lives = 5;
             this.player.currentState = this.player.states[0];
             this.player.currentState.enter();
         }
         update(deltaTime) {
+            if (this.gameOver) return;
             this.time += deltaTime;
-            if(this.time > this.maxTime) this.gameOver = true;
             this.background.update();
             this.player.update(this.input.keys, deltaTime);
             if (this.enemyTimer > this.enemyInterval) {
@@ -96,6 +96,23 @@ window.addEventListener('load', function () {
             else if (this.speed > 0) this.enemies.push(new ClimbingEnemy(this));
             this.enemies.push(new FlyingEnemy(this));
         }
+        restart() {
+            this.speed = 0;
+            this.groundMargin = 150;
+            this.player = new Player(this);
+            this.input = new InputHandler(this);
+            this.enemies = [];
+            this.particles = [];
+            this.collisions = [];
+            this.floatingMessages = [];
+            this.enemyTimer = 0;
+            this.score = 0;
+            this.time = 0;
+            this.gameOver = false;
+            this.lives = 5;
+            this.player.currentState = this.player.states[0];
+            this.player.currentState.enter();
+        }
     }
 
     const game = new Game(canvas.width, canvas.height);
@@ -107,7 +124,7 @@ window.addEventListener('load', function () {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         game.update(deltaTime);
         game.draw(ctx);
-        if(!game.gameOver)requestAnimationFrame(animate);
+        requestAnimationFrame(animate);
     }
 
     animate(0);

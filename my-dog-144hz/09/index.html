@@ -1,14 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>小游戏</title>
     <link rel="stylesheet" href="style.css">
 
 <body>
-    <canvas id="canvas1"></canvas>
+    <div class="game-container">
+        <canvas id="canvas1"></canvas>
+        <div class="game-info">
+            <div class="instructions">
+                <div class="section">
+                    <h3>操作按键</h3>
+                    <div class="keys-list">
+                        <span><strong>⬆️ 上箭头</strong> - 跳跃</span>
+                        <span><strong>⬇️ 下箭头</strong> - 下蹲 / 俯冲攻击（在空中）</span>
+                        <span><strong>⬅️ 左箭头</strong> - 向左移动</span>
+                        <span><strong>➡️ 右箭头</strong> - 向右移动</span>
+                        <span><strong>Enter</strong> - 滚动攻击 / 火焰攻击</span>
+                        <span><strong>D 键</strong> - 开启/关闭调试模式</span>
+                        <span><strong>空格键</strong> - 游戏结束后重新开始</span>
+                    </div>
+                </div>
+                <div class="section">
+                    <h3>游戏玩法</h3>
+                    <div class="gameplay-list">
+                        <span>使用滚动攻击（Enter键）消灭敌人获得分数</span>
+                        <span>在空中时按向下键可以进行俯冲攻击</span>
+                        <span>保护好你的生命值（❤️），共有5条命，生命值耗尽游戏结束</span>
+                        <span>尽可能多得分，创造最高纪录！</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <img id="player" src="09/player.png">
     <img id="layer1" src="09/layer-1.png">
     <img id="layer2" src="09/layer-2.png">

@@ -61,7 +61,7 @@ export class Jumping extends State {
 
     }
     enter() {
-        if (this.game.player.onGround()) this.game.player.vy -= 27;
+        if (this.game.player.onGround()) this.game.player.vy -= 35;
         this.game.player.frameY = 0;
         this.game.player.maxFrame = 6;
         this.game.player.frameY = 1;
@@ -110,7 +110,7 @@ export class Rolling extends State {
         } else if (!input.includes('Enter') && !this.game.player.onGround()) {
             this.game.player.setState(states.FALLING, 1);
         } else if (input.includes('Enter') && input.includes('ArrowUp') && this.game.player.onGround()) {
-            this.game.player.vy -= 27;
+            this.game.player.vy -= 35;
         } else if (input.includes('ArrowDown') && !this.game.player.onGround()) {
             this.game.player.setState(states.DIVING, 0);
         }

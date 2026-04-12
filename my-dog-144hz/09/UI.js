@@ -18,7 +18,7 @@ export class UI {
         // 分数
         context.fillText('Score: ' + this.game.score, 20, 50);
         context.font = this.fontSize * 0.8 + 'px ' + this.fontFamily;
-        context.fillText('Time: ' + this.game.time, 20, 80);
+        context.fillText('Time: ' + Math.floor(this.game.time / 1000), 20, 80);
         // 血槽
         for (let i = 0; i < this.game.lives; i++) {
             context.drawImage(this.livesImage, 25 * i + 20, 95, 25, 25);
@@ -27,12 +27,7 @@ export class UI {
         if (this.game.gameOver) {
             context.textAlign = 'center';
             context.font = this.fontSize * 2 + 'px ' + this.fontFamily;
-            if (this.game.score > 5) {
-                context.fillText('GG ' , this.game.width * 0.5, this.game.height * 0.5);
-            } else {
-                context.fillText('HF ' , this.game.width * 0.5, this.game.height * 0.5);
-            }
-
+            context.fillText('GAME OVER' , this.game.width * 0.5, this.game.height * 0.5);
         }
         context.restore();
     }

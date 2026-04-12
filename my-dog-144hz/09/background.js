@@ -21,8 +21,8 @@ class Layer {
 export class Background {
     constructor(game) {
         this.game = game;
-        this.width = 1667;
-        this.height = 500;
+        this.width = 2400;
+        this.height = 1080;
         this.Layer1image = document.getElementById('layer1');
         this.Layer2image = document.getElementById('layer2');
         this.Layer3image = document.getElementById('layer3');

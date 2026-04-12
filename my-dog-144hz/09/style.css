@@ -4,14 +4,75 @@
     box-sizing: border-box;
 }
 
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Microsoft YaHei', 'Helvetica', sans-serif;
+    padding: 20px;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
 #canvas1 {
     border: 5px solid black;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    max-width: 100%;
-    max-height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    max-width: 95vw;
+    max-height: 70vh;
+    object-fit: contain;
+}
+
+.game-info {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    max-width: 1800px;
+    width: 100%;
+}
+
+.instructions {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.game-info h3 {
+    color: #764ba2;
+    margin: 0;
+    font-size: 18px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 8px;
+}
+
+.keys-list, .gameplay-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 25px;
+}
+
+.keys-list span, .gameplay-list span {
+    color: #333;
+    line-height: 1.6;
+    white-space: nowrap;
+}
+
+.game-info strong {
+    color: #667eea;
 }
 
 #player,
